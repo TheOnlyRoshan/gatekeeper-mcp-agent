@@ -1,0 +1,7 @@
+fastmcp>=2.0
+langchain-anthropic
+langchain-core
+langchain-mcp-adapters
+langgraph
+pyyaml
+pytest

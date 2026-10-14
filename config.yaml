@@ -1,0 +1,52 @@
+# Gatekeeper configuration.
+#
+# Read by both processes. The server uses roles and tokens to enforce access;
+# the agent uses tokens to authenticate and the approval block to decide when
+# a human must sign off. Keeping both in one file means the two enforcement
+# points cannot drift apart.
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  path: /mcp
+
+# Which tools each role may use. The server enforces this in two places:
+# on_list_tools hides the others, on_call_tool refuses them.
+roles:
+  viewer:
+    - search_internal_docs
+  analyst:
+    - search_internal_docs
+    - get_transaction_summary
+  admin:
+    - search_internal_docs
+    - get_transaction_summary
+    - create_expense_ticket
+
+# Bearer token to role. A dictionary lookup standing in for real
+# authentication; see the limitations section of the README.
+tokens:
+  viewer_tok: viewer
+  analyst_tok: analyst
+  admin_tok: admin
+
+middleware:
+  rate_limit_per_minute: 30
+  # Deliberately not every tool. Auditing everything would drown the signal
+  # an audit trail exists to capture.
+  audited_tools:
+    - get_transaction_summary
+    - create_expense_ticket
+
+agent:
+  model: claude-haiku-4-5
+  # Caps node executions, not conversation turns. Guards against the model
+  # looping on tool calls indefinitely.
+  recursion_limit: 20
+  approval:
+    # Two independent triggers. A write tool is always gated; any call
+    # carrying an amount over the threshold is gated even if it is not a
+    # write.
+    threshold_usd: 25000
+    write_tools:
+      - create_expense_ticket

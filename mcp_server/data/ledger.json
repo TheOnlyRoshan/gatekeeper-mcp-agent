@@ -1,0 +1,14 @@
+{
+  "AWS": [
+    {"invoice": "INV-1001", "date": "2026-04-14", "amount_usd": 18200.55},
+    {"invoice": "INV-1042", "date": "2026-05-14", "amount_usd": 15905.00},
+    {"invoice": "INV-1088", "date": "2026-06-14", "amount_usd": 14105.00}
+  ],
+  "Datadog": [
+    {"invoice": "INV-2010", "date": "2026-05-02", "amount_usd": 4200.00},
+    {"invoice": "INV-2044", "date": "2026-06-02", "amount_usd": 4200.00}
+  ],
+  "GitHub": [
+    {"invoice": "INV-3007", "date": "2026-06-20", "amount_usd": 990.00}
+  ]
+}

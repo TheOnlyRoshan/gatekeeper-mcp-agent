@@ -1,0 +1,22 @@
+[
+  {
+    "id": "policy-4.2",
+    "title": "Cloud spend approval policy",
+    "text": "Cloud infrastructure spend above 25000 USD in a single request requires VP approval. Spend below that threshold requires manager approval only. All cloud spend must be attributed to a cost centre."
+  },
+  {
+    "id": "policy-7.1",
+    "title": "Vendor onboarding",
+    "text": "New vendors must complete a security review before the first invoice is paid. The review takes approximately two weeks and is owned by the platform security team."
+  },
+  {
+    "id": "runbook-ci",
+    "title": "CI pipeline runbook",
+    "text": "The CI pipeline runs on GitHub Actions. Failed jobs are retried twice automatically. Persistent failures should be triaged by the owning team within one business day."
+  },
+  {
+    "id": "policy-2.3",
+    "title": "Expense reimbursement",
+    "text": "Employee expense reimbursements are processed on the fifteenth of each month. Receipts must be submitted within thirty days of purchase."
+  }
+]
